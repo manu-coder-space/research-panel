@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="Workshop a scientific manuscript with three simulated specialist reviewers and an editor.">
+  <title>Research Panel · Manuscript review</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <header class="masthead">
+    <div class="frame mast-inner">
+      <a class="brand" href="./" aria-label="Research Panel home"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>Research Panel</a>
+      <nav aria-label="Workspace"><a href="#manuscript">Manuscript</a><a href="#report">Review report</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="frame">
+    <div class="intro">
+      <div><h1>Manuscript review</h1><p>Get three specialist readings of your paper and an editor’s revision priorities.</p></div>
+      <button class="secondary" id="demo" type="button">Try sample review <span aria-hidden="true">↗</span></button>
+    </div>
+
+    <div class="work-grid">
+      <section id="manuscript" class="sheet" aria-labelledby="draft-heading">
+        <div class="section-head"><h2 id="draft-heading">Your manuscript</h2>
+          <label class="upload" for="paperFile"><span aria-hidden="true">↑</span> Upload paper
+            <input id="paperFile" type="file" accept=".pdf,.txt,.md,.markdown,application/pdf,text/plain,text/markdown" aria-describedby="file-hint">
+          </label>
+        </div>
+        <div class="text-editor">
+          <label class="sr" for="paper">Manuscript text</label>
+          <textarea id="paper" spellcheck="false" placeholder="Paste your manuscript here…" aria-describedby="file-hint"></textarea>
+          <div class="text-meta"><span id="fileName"></span><span id="wordCount">0 words</span></div>
+        </div>
+        <p class="hint" id="file-hint">Upload a text-based PDF, .txt, or .md file. Include figure descriptions and relevant data tables.</p>
+        <label class="field-label" for="field">Research field <small>(optional)</small></label>
+        <input id="field" type="text" placeholder="e.g. Planetary Raman spectroscopy">
+
+        <details class="settings" open>
+          <summary><span class="disclosure" aria-hidden="true"></span>Model connection</summary>
+          <p class="hint">Use an OpenAI-compatible endpoint that allows browser requests. Running the panel sends your manuscript to this endpoint.</p>
+          <label class="field-label" for="baseUrl">Endpoint URL</label>
+          <input id="baseUrl" type="url" placeholder="https://your-server.example/v1" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <div class="input-pair">
+            <div><label class="field-label" for="model">Model name</label><input id="model" type="text" placeholder="Model ID from your server" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+            <div><label class="field-label" for="apiKey">API key <small>(if required)</small></label><input id="apiKey" type="password" placeholder="Enter key" autocomplete="off" spellcheck="false"></div>
+          </div>
+        </details>
+        <div class="runbar"><div class="actions"><button id="run" class="primary" type="button">Run review <span aria-hidden="true">→</span></button><button id="stop" hidden class="secondary" type="button">Cancel</button></div>
+          <div id="status" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <aside class="panel" aria-labelledby="panel-heading">
+        <h2 id="panel-heading">The review panel</h2>
+        <p class="panel-sub">Simulated reviewers</p>
+        <ul class="roster">
+          <li><span class="stamp" aria-hidden="true">F</span><div><h3>Field specialist</h3><p>Scientific claims, alternative explanations, and scope.</p></div></li>
+          <li><span class="stamp" aria-hidden="true">M</span><div><h3>Methods reviewer</h3><p>Controls, calibration, and reproducibility.</p></div></li>
+          <li><span class="stamp" aria-hidden="true">Q</span><div><h3>Quantitative reviewer</h3><p>Sample size, validation, and uncertainty.</p></div></li>
+        </ul>
+        <div class="editor-note"><h3>Editorial assessment</h3><p>After independent and cross-review rounds, the editor weighs disagreements and prioritizes revisions.</p></div>
+      </aside>
+    </div>
+
+    <section id="report" class="sheet report" aria-labelledby="report-heading">
+      <div class="section-head"><h2 id="report-heading">Review report</h2><button id="download" class="secondary" type="button" disabled>Download Markdown <span aria-hidden="true">↓</span></button></div>
+      <article id="results" aria-label="Review results"><p class="empty">Run a review or try the sample to see the panel’s findings.</p></article>
+    </section>
+  </main>
+</body></html>
