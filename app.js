@@ -224,6 +224,8 @@
     if (!file) return;
     const version = ++uploadVersion;
     event.target.value = '';
+    el('run').disabled = true;
+    status('Reading manuscript…');
     try {
       const pdf = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
       if (!pdf && !/\.(txt|md|markdown)$/i.test(file.name)) throw new Error('Choose a PDF, .txt or .md manuscript.');
@@ -236,7 +238,11 @@
       if (el('fileName')) el('fileName').textContent = sourceName;
       updateWords();
       status('Manuscript loaded. Review the text and model settings before running the panel.');
-    } catch (e) { if (version === uploadVersion) status(e.message); }
+    } catch (e) {
+      if (version === uploadVersion) status(e.message);
+    } finally {
+      if (version === uploadVersion && !active) el('run').disabled = false;
+    }
   }
 
   function fence(text) {
@@ -261,6 +267,7 @@
   });
   el('paper').addEventListener('input', () => {
     uploadVersion++;
+    if (!active) el('run').disabled = false;
     sourceName = '';
     if (el('fileName')) el('fileName').textContent = '';
     updateWords();
